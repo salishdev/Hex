@@ -62,6 +62,16 @@ The key insight: **Modifier-only hotkeys need protection from accidental trigger
 - **> 1.0s**: Everything is **ignored** (allows typing while recording)
 - Release or ESC always stops
 
+### Universal Control
+
+With Universal Control, the Mac the keyboard is attached to still sees every hotkey press, even while the pointer is on another Mac. Without a check, Hex starts recording on both. When a press would start recording, Hex ignores it if all of these hold (`UniversalControlPointer`):
+
+- the Universal Control process is running,
+- the system reports the cursor as hidden (`CGCursorIsVisible`, looked up at runtime), and
+- the cursor sits on a display edge with no other display beyond it, where macOS parks it while the pointer is away.
+
+The ignored press makes no sound and doesn't block the key, and its release does nothing. The receiving Mac sees the forwarded press and starts normally. A cursor an app hides while you type is still reported as visible, so typing doesn't trip the check. If `CGCursorIsVisible` is ever removed, the check turns off and both Macs start again.
+
 ---
 
 ## Constants & Thresholds

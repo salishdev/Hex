@@ -530,6 +530,14 @@ extension HotKeyProcessor {
     /// Clears:
     /// - `state` → `.idle`
     /// - `lastTapAt` → nil (double-tap timing reset)
+    /// Drops the press that just produced `.startRecording`, as if it never matched.
+    /// Input is ignored until the chord is fully released, so its release produces nothing.
+    /// Used when the press belongs to another Mac through Universal Control.
+    public mutating func ignoreCurrentPress() {
+        isDirty = true
+        resetToIdle()
+    }
+
     private mutating func resetToIdle() {
         state = .idle
         lastTapAt = nil

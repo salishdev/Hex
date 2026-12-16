@@ -105,6 +105,7 @@ struct TranscriptionFeature {
   @Dependency(\.recording) var recording
   @Dependency(\.pasteboard) var pasteboard
   @Dependency(\.keyEventMonitor) var keyEventMonitor
+  @Dependency(\.universalControl) var universalControl
   @Dependency(\.soundEffects) var soundEffect
   @Dependency(\.sleepManagement) var sleepManagement
   @Dependency(\.date.now) var now
@@ -349,6 +350,14 @@ private extension TranscriptionFeature {
 		  // Process the key event
 		  switch hotKeyProcessor.process(keyEvent: keyEvent) {
 		  case .startRecording:
+            // With Universal Control, the Mac the keyboard is attached to still sees the
+            // press while the pointer is on another Mac; that Mac starts instead.
+            let pointer = universalControl.pointer()
+            if pointer.isAway {
+              hotKeyProcessor.ignoreCurrentPress()
+              HexLog.hotKey.info("Ignoring hotkey: pointer is on another Mac through Universal Control")
+              return false
+            }
 			Task { await send(.hotKeyPressed) }
             // If the hotkey is purely modifiers, return false to keep it from interfering with normal usage
             // But if useDoubleTapOnly is true, always intercept the key
