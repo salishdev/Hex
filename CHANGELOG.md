@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.1
+
+### Patch Changes
+
+- 049b7f3: With Universal Control, only the Mac your pointer is on starts dictating when you press the hotkey. Before, the Mac with the keyboard attached started too.
+- 65df4c0: Hex can now update itself: new versions are signed and delivered through GitHub Releases.
+  <!-- Reviewed with this note, internal maintenance omitted from the release notes: -->
+  <!-- hex-release-commit: 6bebf1c90dd8f6dd817b105984bb631184f48111 -->
+  <!-- hex-release-commit: fa16f94e9c69c051b80e8b56f2436a49d199d117 -->
+  <!-- hex-release-commit: 895fa743add3129d2346346e81cb5d8270c8d8f0 -->
+  <!-- hex-release-commit: 90ff230f63 (local-install version label; .changeset/4a2bf34b.md dropped as internal) -->
+  <!-- .changeset/d9f9243f.md (release tooling) dropped as internal -->
+
 ## 0.9.0
 
 ### Minor Changes
